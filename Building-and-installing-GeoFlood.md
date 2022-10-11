@@ -51,13 +51,13 @@ $ cd geoflood-build
    $ cd geoflood-build
    $ ../configure-geoflood.sh
    ```
-   iv). Build GeoFlood
-   ```
-   make -j4 V=0 # uses four processors, no verbose output 
-   ```
-   v). Install GeoFlood
-   ```
-   make install
-   ```
-
+3. Build GeoFlood
+```
+make -j4 V=0 # uses four processors, no verbose output 
+```
+4. Install GeoFlood
+```
+make install
+```
+The executables will be installed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
 
