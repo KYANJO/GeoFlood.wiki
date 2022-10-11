@@ -1,3 +1,0 @@
-This section is for those users who are not familiar wth Git, GNU AutoMake tools, MPI, or are unsure if they have the correct compilers installed (Hint : you need both a C/C++ compiler and a Fortran/F90 compiler). If you are confident that you have working versions of all of these tools, you can skip this section.
-
-The installation instructions below are for Linux/OSX operating systems, and so all commands are assumed to be at a shell prompt. For example
