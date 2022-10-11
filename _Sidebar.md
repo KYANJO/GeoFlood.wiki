@@ -1,1 +1,0 @@
-For the instructions below, we assume that you have an environment variable FCLAW that points to a super-directory containing your GeoFlood source code and build directories.
