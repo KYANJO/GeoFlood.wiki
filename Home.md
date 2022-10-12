@@ -1,1 +1,4 @@
 GeoFlood is a stand-alone version model linked to ForestClaw library. Basically, it simulates floods. As a test, we have Bowl_radial from GeoClaw. As time goes on, we will implement our own flood problems with runoff capabilities. In addition to handling wet/dry fonts, these problems will also handle a variety of other things.
+
+# GeoFlood extensions
+GeoFlood is linked to [ForestClaw](http://www.forestclaw.org/ForestClaw) which is a parallel library for solving PDEs on dynamic adaptive quadtree or octree meshes. Based on the highly scalable [p4est](http://www.p4est.org/) quadtree/octree meshing library, ForestClaw can take advantage of distributed parallelism on desktops, clusters, as well as supercomputers.
