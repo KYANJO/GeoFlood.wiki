@@ -20,7 +20,7 @@ $ $GFLOOD_BIN/bowl_radial or $ ./bowl_radial if you symbolical linked
 ```
 To run the bowl_radial example in parallel, do the following
 ```
-$mpirun -n 4 $GFLOOD_BIN/bowl_radial or $m pirun -n 4 ./bowl_radial if you symbolical linked
+$ mpirun -n 4 $GFLOOD_BIN/bowl_radial or $m pirun -n 4 ./bowl_radial if you symbolical linked
 ```
 These commands will run the `bowl_radial` example, using the default options in the `fclaw_options.ini` file.
 
