@@ -29,7 +29,7 @@ The solution can be visualized using the VisClaw package. To create the visualiz
 ```
 $ python make_plots_kml.py     
 ```
-# For the display of non lat-long coordinate system of simulation domains, a post processing script `plot_gcp.py` based on ground control points geo referenced from QGIS has been designed, use the command below to postprocess
+For the display of non lat-long coordinate system of simulation domains, a post processing script `plot_gcp.py` based on ground control points geo referenced from QGIS has been designed, use the command below to postprocess
 ```
 $ python plot_gcp.py
 ```
