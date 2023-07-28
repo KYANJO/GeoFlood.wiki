@@ -36,6 +36,9 @@ $ cd geoflood-build
     -DCMAKE_Fortran_COMPILER=gfortran  \
     -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
     -DCMAKE_INSTALL_PREFIX=${FCLAW}/local \
+    -DCMAKE_CUDA_FLAGS="-DCUDA_COMPUTE=3 -arch=sm_60" \  #this flag assumes GPU of compute capability of 6.0, set it basing on your GPU 
+    -Dcpuflood=ON \
+    -Dcudaflood=ON \
     ../GeoFlood
 
     #  use these additional commands if you build p4est and ForestClaw separately.`
