@@ -31,12 +31,13 @@ $ cd geoflood-build
     -DFORESTCLAW_ROOT=${FCLAW}/local\
     -DCMAKE_C_COMPILER=mpicc \
     -DCMAKE_CXX_COMPILER=mpicxx \
-    -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99" \
+    -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
     -DCMAKE_CXX_FLAGS="-O2 -g -Wall  -std=c++17" \
     -DCMAKE_Fortran_COMPILER=gfortran  \
     -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
     -DCMAKE_INSTALL_PREFIX=${FCLAW}/local \
-    -DCMAKE_CUDA_FLAGS="-DCUDA_COMPUTE=3 -arch=sm_60" \  #this flag assumes GPU of compute capability of 6.0, set it basing on your GPU 
+    -DCMAKE_CUDA_FLAGS="-DCUDA_COMPUTE=3 -g -G" \  
+    -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
     -Dcpuflood=ON \
     -Dcudaflood=ON \
     ../GeoFlood
