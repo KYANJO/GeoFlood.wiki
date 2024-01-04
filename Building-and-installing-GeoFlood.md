@@ -36,7 +36,7 @@ $ cd geoflood-build
     -DCMAKE_Fortran_COMPILER=gfortran  \
     -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
     -DCMAKE_INSTALL_PREFIX=${FCLAW}/local \
-    -DCMAKE_CUDA_FLAGS="-DCUDA_COMPUTE=3 -g -G" \  
+    -DCMAKE_CUDA_FLAGS="-g -G" \  
     -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
     -Dcpuflood=ON \
     -Dcudaflood=ON \
