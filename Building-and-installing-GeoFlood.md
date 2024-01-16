@@ -22,20 +22,20 @@ $ cd geoflood-build
    ```
     #!/usr/bin/env bash
  
-    P4EST=$PATH_TO_FORESTCLAW_BUILD
-    FCLAW=$PATH_TO_FORESTCLAW_BUILD
+    FCLAW_PATH=$PATH_TO_FORESTCLAW_BUILD/local
 
    cmake configure \
-    -DP4EST_ROOT=${P4EST}/local/ \
-    -DSC_ROOT=${P4EST}/local/ \
-    -DFORESTCLAW_ROOT=${FCLAW}/local\
+    -DP4EST_ROOT=${FCLAW_PATH} \
+    -DSC_ROOT=${FCLAW_PATH} \
+    -DFORESTCLAW_ROOT=${FCLAW_PATH} \
     -DCMAKE_C_COMPILER=mpicc \
     -DCMAKE_CXX_COMPILER=mpicxx \
     -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
     -DCMAKE_CXX_FLAGS="-O2 -g -Wall  -std=c++17" \
     -DCMAKE_Fortran_COMPILER=gfortran  \
     -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
-    -DCMAKE_INSTALL_PREFIX=${FCLAW}/local \
+    -DCMAKE_PREFIX_PATH=${FCLAW_PATH} \
+    -DCMAKE_INSTALL_PREFIX=${FCLAW_PATH} \
     -DCMAKE_CUDA_FLAGS="-g -G" \  
     -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
     -Dcpuflood=ON \
