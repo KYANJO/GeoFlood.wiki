@@ -24,7 +24,7 @@ $ mpirun -n 4 $GFLOOD_BIN/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset 
 ```
 These commands will run the `malpasset` example, using configured options in the `geoflood.ini` file. 
 
-The `GPU` accelerated problems are found in the `$FCLAW/GeoFlood/examples/cpu_cuda` and can be ran using the same approach.
+__Note:__ The `GPU` accelerated problems are found in the `$FCLAW/GeoFlood/examples/cpu_cuda` and can be ran using the same approach.
 
 # Visualization
 The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
