@@ -14,7 +14,7 @@ For the following, we will use the example malpasset, which can be found in the 
 $ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
 $ python setrun.py
 ```
-Then to run the GeoFlood `malpasset` in serial, navigate to the `example/cpuflood/malpasset` directory and run the example
+Then to run the GeoFlood `malpasset` example in serial, navigate to the `example/cpuflood/malpasset` directory and run the example
 ```
 $ $GFLOOD_BIN/malpasset or $ ./malpasset if you symbolical linked
 ```
@@ -22,7 +22,9 @@ To run the `malpasset` example in parallel, do the following
 ```
 $ mpirun -n 4 $GFLOOD_BIN/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset -F geoflood.ini if you symbolical linked
 ```
-These commands will run the `malpasset` example, using configured options in the `geoflood.ini` file.
+These commands will run the `malpasset` example, using configured options in the `geoflood.ini` file. 
+
+The `GPU` accelerated problems are found in the `$FCLAW/GeoFlood/examples/cpu_cuda` and can be ran using the same approach.
 
 # Visualization
 The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
