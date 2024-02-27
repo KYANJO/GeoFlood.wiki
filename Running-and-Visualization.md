@@ -18,7 +18,7 @@ Then to run the GeoFlood `malpasset` in serial, navigate to the `example/cpufloo
 ```
 $ $GFLOOD_BIN/malpasset or $ ./malpasset if you symbolical linked
 ```
-To run the bowl_radial example in parallel, do the following
+To run the `malpasset` example in parallel, do the following
 ```
 $ mpirun -n 4 $GFLOOD_BIN/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset -F geoflood.ini if you symbolical linked
 ```
