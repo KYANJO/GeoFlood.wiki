@@ -25,7 +25,7 @@ $ mpirun -n 4 $GFLOOD_BIN/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset 
 These commands will run the `malpasset` example, using configured options in the `geoflood.ini` file.
 
 # Visualization
-The solution can be visualized using the VisClaw package. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
+The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
 ```
 $ python make_plots_kml.py     
 ```
@@ -33,3 +33,4 @@ For the display of non lat-long coordinate system of simulation domains, a post 
 ```
 $ python plot_gcp.py
 ```
+There is also provision of using Matlab for visualization; this gives you more power to set and choose colormaps based on your simulation problem.
