@@ -2,6 +2,7 @@ Whenever code changes are made, it can often lead to the introduction of new bug
 
 Visual Studio Code (VSCode), however, simplifies the debugging process considerably. It enhances visibility into the debugging process through its integrated debugger. Setting breakpoints is as straightforward as clicking on the line numbers within the editor where you want the execution to halt for inspection. To effectively use this feature, configuring a `launch.json` file correctly is crucial. Below is an example of a `launch.json` file tailored for debugging the Malpasset dam break problem, which can be easily adapted for similar tasks. Depending on the specific requirements of your project, the necessity of a `tasks.json` file varies.
 
+## launch.json file
 ```json
 {
   "version": "0.2.0",
