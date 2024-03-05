@@ -12,13 +12,13 @@ Visual Studio Code (VSCode), however, simplifies the debugging process considera
       "type": "cppdbg",
       "request": "launch",
       "program": "/home/brian/geoflood_project/GeoFlood/examples/cpu_cuda/malpasset/malpasset_cpucuda",
-      "args": ["-F", "geoflood.ini", "--user:cuda=1"],
+      "args": ["-F", "geoflood.ini", "--user:cuda=1"], // Add any command line arguments 
       "stopAtEntry": false,
       "cwd": "/home/brian/geoflood_project/GeoFlood/examples/cpu_cuda/malpasset",
       "environment": [],
       "externalConsole": false,
       "MIMode": "gdb",
-      "miDebuggerPath": "/usr/bin/cuda-gdb",
+      "miDebuggerPath": "/usr/bin/cuda-gdb", // Adjusted to your cuda-gdb installation path
       "setupCommands": [
         {
           "description": "Enable pretty-printing for gdb",
@@ -26,7 +26,7 @@ Visual Studio Code (VSCode), however, simplifies the debugging process considera
           "ignoreFailures": true
         }
       ],
-      "preLaunchTask": "build",
+      "preLaunchTask": "build",  // Ensure this matches a build task label defined in tasks.json
       "logging": {
         "engineLogging": false,
         "trace": false,
