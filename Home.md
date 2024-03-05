@@ -70,7 +70,7 @@ make install
 ```
 The executables will be installed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
 
-#Running and Visualizations
+# Running and Visualizations
 Once you have built GeoFlood, you need to be sure you can locate the executables from with the examples directories. To find the executables, you can set the following environmental variable for a specific example.
 
 ```
