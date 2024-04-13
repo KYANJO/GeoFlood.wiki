@@ -6,7 +6,7 @@ GeoFlood is linked to [ForestClaw](http://www.forestclaw.org/ForestClaw) which i
 
 # Building and installing GeoFlood 
 For the instructions below, we assume that you have already installed the Forestclaw library using `cmake`, if not then see the following steps on [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) and [forestclaw-installation-for-geoflood](https://github.com/KYANJO/GeoFlood/wiki/ForestClaw-build-and-configuration-for-GeoFlood) to get preliminaries and ForestClaw installed, respectively.
-__Note:__
+
 - *If you are operating on a high-performance computing (HPC) machine, ensure that all the required packages detailed at [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) are installed or appropriately loaded before proceeding.*
 - *For those implementing the hybrid CPU/GPU version, ensure the following:*
   - *CUDA drivers and CUDA toolkit are installed. Verify this by running: `$ nvidia-smi` and `$ nvcc --version`.*
