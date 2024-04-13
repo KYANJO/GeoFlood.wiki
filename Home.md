@@ -6,13 +6,12 @@ GeoFlood is linked to [ForestClaw](http://www.forestclaw.org/ForestClaw) which i
 
 # Building and installing GeoFlood 
 For the instructions below, we assume that you have already installed the Forestclaw library using `cmake`, if not then see the following steps on [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) and [forestclaw-installation-for-geoflood](https://github.com/KYANJO/GeoFlood/wiki/ForestClaw-build-and-configuration-for-GeoFlood) to get preliminaries and ForestClaw installed, respectively.
-
-__Note:__  
-- If you are working on a high performance (HPC) machine, make sure all the packages listed at [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) are installed or loaded before continuing. 
-- For the hybrid CPU/GPU version make sure you have:
-  - cuda derivers and cuda tookit installed, to confirm this run: `$ nvidia-smi` and `$ nvcc --version` 
-  - For HPC users make sure the cuda toolkit is loaded
-  - We advice not to use any cuda version below 11.0
+__Note:__
+- *If you are operating on a high-performance computing (HPC) machine, ensure that all the required packages detailed at [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) are installed or appropriately loaded before proceeding.*
+- *For those implementing the hybrid CPU/GPU version, ensure the following:*
+  - *CUDA drivers and CUDA toolkit are installed. Verify this by running: `$ nvidia-smi` and `$ nvcc --version`.*
+  - *For HPC users, make sure the CUDA toolkit is actively loaded in your session.*
+  - *We recommend using a CUDA version no earlier than 11.0.*
 
 Assuming you followed directory the ForestClaw building and installation instructions, and have an environment variable `FCLAW` that points to a super-directory containing your ForestClaw source code and build directories. Then the following steps will have GeoFlood built and running.
 
