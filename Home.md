@@ -9,7 +9,7 @@ For the instructions below, we assume that you have already installed the Forest
 
 - *If you are operating on a high-performance computing (HPC) machine, ensure that all necessary packages mentioned in [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) are properly installed or loaded before you begin.*
 - *For those configuring the hybrid CPU/GPU version, please make sure of the following:*
-  - *CUDA drivers and the CUDA toolkit should be installed. Verify their installation by running: `$ nvidia-smi` and `$ nvcc --version`. If they are not installed, follow the instructions at [cuda-preliminaries](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=22.04&target_type=deb_local) for proper setup.*
+  - *CUDA drivers and toolkit should be installed. Verify their installation by running: `$ nvidia-smi` and `$ nvcc --version`. If they are not installed, follow the instructions at [cuda-preliminaries](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&Distribution=Ubuntu&target_version=22.04&target_type=deb_local) for proper setup.*
   - *HPC users should ensure that the CUDA toolkit is actively loaded in your computing session.*
   - *Using a CUDA version no earlier than 11.0 is recommended.*
 
