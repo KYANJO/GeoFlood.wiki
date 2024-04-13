@@ -12,7 +12,7 @@ Assuming you followed directory the ForestClaw building and installation instruc
 1. Clone the GeoFlood source code 
 ```
 $ cd $FCLAW 
-$ git clone github.com/KYANJO/GEOFLOOD.git
+$ git clone https://github.com/KYANJO/GeoFlood.git
 ```
 3. Configure the build:
 
