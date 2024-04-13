@@ -20,14 +20,13 @@ $ cd ..
 $ mkdir geoflood-build 
 $ cd geoflood-build
 ```
+3. Configure the build:
 
-3. Configure the build. 
-
-   i). Cut and paste the code below and save it as `$FCLAW/config-geoflood.sh`
+   i). Transfer the script below into a file named `$FCLAW/config-geoflood.sh`. Remember to substitute `PATH_TO_FORESTCLAW_BUILD` with the actual path to your `forestclaw_build` directory:
    ```
-    #!/usr/bin/env bash
- 
-    FCLAW_PATH=$PATH_TO_FORESTCLAW_BUILD/local
+   #!/usr/bin/env bash
+
+   FCLAW_PATH=$PATH_TO_FORESTCLAW_BUILD/local
 
    cmake configure \
     -DP4EST_ROOT=${FCLAW_PATH} \
@@ -36,22 +35,24 @@ $ cd geoflood-build
     -DCMAKE_C_COMPILER=mpicc \
     -DCMAKE_CXX_COMPILER=mpicxx \
     -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
-    -DCMAKE_CXX_FLAGS="-O2 -g -Wall  -std=c++17" \
-    -DCMAKE_Fortran_COMPILER=gfortran  \
+    -DCMAKE_CXX_FLAGS="-O2 -g -Wall -std=c++17" \
+    -DCMAKE_Fortran_COMPILER=gfortran \
     -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
     -DCMAKE_PREFIX_PATH=${FCLAW_PATH} \
     -DCMAKE_INSTALL_PREFIX=${FCLAW_PATH} \
-    -DCMAKE_CUDA_FLAGS="-g -G" \  
+    -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
     -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
     -Dcpuflood=ON \
     -Dcpu_cuda=OFF \
     ../GeoFlood
 
-    #  use these additional commands if you build p4est and ForestClaw separately.`
-    #  --with-p4est=$PATH_TO_P4EST/p4est-build/local
-    #  --with-sc=$PATH_TO_P4EST/p4est-build/local
+    # If you build p4est and ForestClaw separately, utilize the additional commands:
+    # --with-p4est=$PATH_TO_P4EST/p4est-build/local
+    # --with-sc=$PATH_TO_P4EST/p4est-build/local
    ```
-   __Note:__ Switch `-Dcpu_cuda=ON` only when you have a `GPU` supported system, otherwise keep it at default off.
+   __Note:__
+   - Activate `-Dcpu_cuda=ON` only if your system supports GPU, otherwise default it to OFF.
+   - Adjust `-DCMAKE_CUDA_FLAGS` to "-g -G" only when debugging CUDA, as it may reduce performance.
 
    ii). Make this file executable.
    ```
