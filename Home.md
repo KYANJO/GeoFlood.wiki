@@ -16,7 +16,7 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
 ```
 2. Configure the build:
 
-   i). Copy the script provided below into a new file named `$FCLAW/config-geoflood.sh`. Ensure you replace `PATH_TO_FORESTCLAW_BUILD` with the correct path to your `forestclaw_build` directory:
+   i). Copy the script provided below into a new file named `$FCLAW/config-geoflood.sh`. Ensure you replace `$PATH_TO_FORESTCLAW_BUILD` with the correct path to your `forestclaw_build` directory:
    ```
    #!/usr/bin/env bash
 
