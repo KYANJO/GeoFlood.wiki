@@ -70,22 +70,22 @@ The executables will be placed in the `$FCLAW/geoflood-build/examples/TO_THE_EXA
 Once you have built GeoFlood, you need to be sure you can locate the executables from with the examples directories. To find the executables, you can set the following environmental variable for a specific example.
 
 ```
-$ export GFLOOD_BIN=$FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE
+$ export GFLOOD_BIN=$FCLAW/geoflood-build/example
 ```
-Or you can just simply symbolically link the executable from the `$FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory. While in the  `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory run 
+Or you can just simply symbolically link the executable from the `$FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory. While in the  `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory run 
 ```
-$ ln -sf $FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE
+$ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
 ```
 
-For the following, we will use the example malpasset, which can be found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Before running this example, we must first run the python script  `setrun.py` that creates input files and a configuration file `geoflood.ini` for GeoFlood routines. To do this, run
+For the following, we will use the example `malpasset`, which can be found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Before running this example, we must first run the python script  `setrun.py` that creates input files and a configuration file `geoflood.ini` for GeoFlood routines. To do this, run
 
 ```
 $ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
 $ python setrun.py
 ```
-Then to run the GeoFlood `malpasset` example in serial, navigate to the `example/cpuflood/malpasset` directory and run the example
+Then to run the GeoFlood `malpasset` example in serial, run 
 ```
-$ $GFLOOD_BIN/malpasset or $ ./malpasset if you symbolical linked
+$ `$GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini` or $ `./malpasset -F geoflood.ini` if you symbolical linked
 ```
 To run the `malpasset` example in parallel, do the following
 ```
