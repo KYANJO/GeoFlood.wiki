@@ -13,7 +13,7 @@ For the instructions below, we assume that you have already installed the Forest
   - *For HPC users, make sure the CUDA toolkit is actively loaded in your session.*
   - *We recommend using a CUDA version no earlier than 11.0.*
 
-Assuming you followed directory the ForestClaw building and installation instructions, and have an environment variable `FCLAW` that points to a super-directory containing your ForestClaw source code and build directories. Then the following steps will have GeoFlood built and running.
+Assuming you followed directly the ForestClaw building and installation instructions, and have an environment variable `FCLAW` that points to a super-directory containing your ForestClaw source code and build directories. Then the following steps will have GeoFlood built and running.
 
 1. Clone the GeoFlood source code 
 ```
