@@ -83,11 +83,19 @@ $ python setrun.py
 ```
 To execute the GeoFlood `malpasset` example serially, use the following command:
 ```
-$ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini or $ ./malpasset -F geoflood.ini if you symbolically linked the malpasset executable
+$ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
+```
+__OR__ if you symbolically linked the malpasset executable, then you can use this instead
+```
+$ ./malpasset -F geoflood.ini --user:cuda=0
 ```
 For parallel execution of the `malpasset` example, proceed as follows:
 ```
-$ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset -F geoflood.ini if you symbolically linked the malpasset executable
+$ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
+```
+__OR__ if you symbolically linked the malpasset executable, then you can use this instead
+```
+$ mpirun -n 4 ./malpasset -F geoflood.ini --user:cuda=0
 ```
 These commands will run the `malpasset` example with the settings specified in the `geoflood.ini` file.
 
