@@ -14,12 +14,6 @@ Assuming you followed directory the ForestClaw building and installation instruc
 $ cd $FCLAW 
 $ git clone github.com/KYANJO/GEOFLOOD.git
 ```
-2. Create build directory
-```
-$ cd .. 
-$ mkdir geoflood-build 
-$ cd geoflood-build
-```
 3. Configure the build:
 
    i). Transfer the script below into a file named `$FCLAW/config-geoflood.sh`. Remember to substitute `PATH_TO_FORESTCLAW_BUILD` with the actual path to your `forestclaw_build` directory:
@@ -40,26 +34,26 @@ $ cd geoflood-build
     -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
     -DCMAKE_PREFIX_PATH=${FCLAW_PATH} \
     -DCMAKE_INSTALL_PREFIX=${FCLAW_PATH} \
-    -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
-    -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
     -Dcpuflood=ON \
-    -Dcpu_cuda=OFF \
     ../GeoFlood
 
     # If you build p4est and ForestClaw separately, utilize the additional commands:
     # --with-p4est=$PATH_TO_P4EST/p4est-build/local
     # --with-sc=$PATH_TO_P4EST/p4est-build/local
    ```
-   __Note:__
-   - Activate `-Dcpu_cuda=ON` only if your system supports GPU, otherwise default it to OFF.
-   - Adjust `-DCMAKE_CUDA_FLAGS` to "-g -G" only when debugging CUDA, as it may reduce performance.
+   __Note:__ The configuration above is for the GeoFlood CPU version only. For hybrid CPU/GPU version, please 
+   add the following options for the GPU code
+    - -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
+    - -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
+    - -Dcpu_cuda=OFF \
 
    ii). Make this file executable.
    ```
    $ chmod u+x config-geoflood.sh
    ```
-   iii). Configure GeoFlood
+   iii). Create build directory and configure GeoFlood
    ```
+   $ mkdir geoflood-build 
    $ cd geoflood-build
    $ ../configure-geoflood.sh
    ```
