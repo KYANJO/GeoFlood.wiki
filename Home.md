@@ -20,7 +20,7 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
    ```
    #!/usr/bin/env bash
 
-   FCLAW_PATH=$PATH_TO_FORESTCLAW_BUILD/local
+   FCLAW_PATH="$PATH_TO_FORESTCLAW_BUILD/local"
 
    cmake configure \
     -DP4EST_ROOT=${FCLAW_PATH} \
