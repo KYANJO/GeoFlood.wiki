@@ -16,7 +16,7 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
 ```
 2. Configure the build:
 
-   i). Transfer the script below into a file named `$FCLAW/config-geoflood.sh`. Remember to substitute `PATH_TO_FORESTCLAW_BUILD` with the actual path to your `forestclaw_build` directory:
+   i). Copy the script provided below into a new file named `$FCLAW/config-geoflood.sh`. Ensure you replace `PATH_TO_FORESTCLAW_BUILD` with the correct path to your `forestclaw_build` directory:
    ```
    #!/usr/bin/env bash
 
@@ -37,34 +37,34 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
     -Dcpuflood=ON \
     ../GeoFlood
 
-    # If you build p4est and ForestClaw separately, utilize the additional commands:
+    # If building p4est and ForestClaw separately, use the following additional commands:
     # --with-p4est=$PATH_TO_P4EST/p4est-build/local
     # --with-sc=$PATH_TO_P4EST/p4est-build/local
    ```
-   __Note:__ The configuration above is for the GeoFlood CPU version only. For hybrid CPU/GPU version, please 
-   add the following options for the configuration file
+   __Note:__ The above configuration sets up GeoFlood for CPU only. For enabling the hybrid CPU/GPU version, include these options in your configuration file:
    ```
-     -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
-     -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
-     -Dcpu_cuda=ON \
+   -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
+   -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
+   -Dcpu_cuda=ON \
    ```
 
-   ii). Make this file executable.
+   ii). Make this file executable:
    ```
    $ chmod u+x config-geoflood.sh
    ```
-   iii). Create build directory and configure GeoFlood
+   iii). Create the build directory and configure GeoFlood:
    ```
    $ mkdir geoflood-build 
    $ cd geoflood-build
    $ ../configure-geoflood.sh
    ```
-3. Build and install GeoFlood
+
+3. Build and install GeoFlood:
 ```
-$ make -j4 V=0 # uses four processors, no verbose output 
+$ make -j4 V=0 # Compiles using four processors without verbose output
 $ make install
 ```
-The executables will be installed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
+The executables will be placed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
 
 # Code execution and runs
 Once you have built GeoFlood, you need to be sure you can locate the executables from with the examples directories. To find the executables, you can set the following environmental variable for a specific example.
