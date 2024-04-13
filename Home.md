@@ -82,17 +82,17 @@ Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/ex
 $ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
 ```
 
-We'll demonstrate using the `malpasset` example found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Begin by running:
+For our demonstration, we'll be using the `malpasset` example located in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Start by navigating to the correct folder:
 ```
 $ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
 ```
-Then continue with the following steps to get the dataset into the `$FCLAW/GeoFlood/examples/cpuflood/malpasset`
--  downloading the datasets ([submission_datasets.zip](https://zenodo.org/records/10897305/files/submission_datasets.zip?download=1))
-- unzip the `submission_datasets.zip` file
-- For the `malpasset` problem the dataset is contained in 'submission_datasets/Malpasset/scatch`
-- copy these data sets to the `malpasset` problem directory
+Follow these steps to prepare the dataset for the `malpasset` example within the `$FCLAW/GeoFlood/examples/cpuflood/malpasset` directory:
+- Download the `submission_datasets.zip` file by clicking [here](https://zenodo.org/records/10897305/files/submission_datasets.zip?download=1).
+- Unzip the `submission_datasets.zip` file.
+- The dataset for the `malpasset` problem is located in 'submission_datasets/Malpasset/scatch'.
+- Copy these datasets to the `malpasset` directory.
 
-Execute the Python script `setrun.py` to create input files and the configuration file `geoflood.ini` for the GeoFlood processes:
+Next, execute the Python script `setrun.py` to generate the input files and the configuration file `geoflood.ini` for the GeoFlood processes:
 
 ```
 $ python setrun.py
