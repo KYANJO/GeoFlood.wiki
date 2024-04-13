@@ -89,7 +89,7 @@ __Alternatively:__ if you have created a symbolic link for the malpasset executa
 ```
 $ ./malpasset -F geoflood.ini --user:cuda=0
 ```
-For parallel execution of the `malpasset` example, use the following command:
+For parallel execution of the `malpasset` example with `4 cores`, use the following command:
 ```
 $ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
 ```
