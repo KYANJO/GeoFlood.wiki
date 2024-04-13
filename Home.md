@@ -44,13 +44,15 @@ $ cd geoflood-build
     -DCMAKE_CUDA_FLAGS="-g -G" \  
     -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
     -Dcpuflood=ON \
-    -Dcudaflood=ON \
+    -Dcpu_cuda=OFF \
     ../GeoFlood
 
     #  use these additional commands if you build p4est and ForestClaw separately.`
     #  --with-p4est=$PATH_TO_P4EST/p4est-build/local
     #  --with-sc=$PATH_TO_P4EST/p4est-build/local
    ```
+   __Note:__ Switch `-Dcpu_cuda=ON` only when you have a `GPU` supported system, otherwise keep it at default off.
+
    ii). Make this file executable.
    ```
    $ chmod u+x config-geoflood.sh
