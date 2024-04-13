@@ -7,7 +7,7 @@ GeoFlood is linked to [ForestClaw](http://www.forestclaw.org/ForestClaw) which i
 # Building and installing GeoFlood 
 For the instructions below, we assume that you have already installed the Forestclaw library using `cmake`, if not then see the following steps on [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) and [forestclaw-installation-for-geoflood](https://github.com/KYANJO/GeoFlood/wiki/ForestClaw-build-and-configuration-for-GeoFlood) to get preliminaries and ForestClaw built installed, respectively.
 
-Assuming you followed directory the ForestClaw building and installation instructions, and have an environment variable FCLAW that points to a super-directory containing your ForestClaw source code and build directories. Then the following steps will have GeoFlood built and running.
+Assuming you followed directory the ForestClaw building and installation instructions, and have an environment variable `FCLAW` that points to a super-directory containing your ForestClaw source code and build directories. Then the following steps will have GeoFlood built and running.
 
 1. Clone the GeoFlood source code 
 ```
