@@ -52,4 +52,4 @@ $ git clone https://github.com/KYANJO/forestclaw.git
 $ make -j4 V=0 # Compiles using four processors without verbose output
 $ make install
 ```
-After ForestClaw is successfully built, utilize the `forestclaw-build` directory for the subsequent `geoflood-build` process. Continue with the installation of GeoFlood by following the instructions on [GeoFlood-installation](https://github.com/KYANJO/GeoFlood/wiki).
+After ForestClaw is successfully built, utilize the `forestclaw-build` directory for the subsequent `geoflood-build` process. Continue with the installation of GeoFlood by following the instructions on [GeoFlood-installation](https://github.com/KYANJO/GeoFlood/wiki#building-and-installing-geoflood).
