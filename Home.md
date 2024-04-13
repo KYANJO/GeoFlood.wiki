@@ -76,31 +76,30 @@ Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/ex
 $ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
 ```
 
-We will use the `malpasset` example, located in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Start by running the Python script `setrun.py` to generate input files and the configuration file `geoflood.ini` for the GeoFlood routines:
+We'll demonstrate using the `malpasset` example found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Begin by executing the Python script `setrun.py` to create input files and the configuration file `geoflood.ini` for the GeoFlood processes:
 ```
 $ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
 $ python setrun.py
 ```
-To execute the GeoFlood `malpasset` example serially, use the following command:
+To run the GeoFlood `malpasset` example in a serial manner, use the command below:
 ```
 $ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
 ```
-__OR__ if you symbolically linked the malpasset executable, then you can use this instead
+__Alternatively:__ if you have created a symbolic link for the malpasset executable, use this command instead:
 ```
 $ ./malpasset -F geoflood.ini --user:cuda=0
 ```
-For parallel execution of the `malpasset` example, proceed as follows:
+For parallel execution of the `malpasset` example, use the following command:
 ```
 $ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
 ```
-__OR__ if you symbolically linked the malpasset executable, then you can use this instead
+__Alternatively:__ if the executable is symbolically linked, this command can be used:
 ```
 $ mpirun -n 4 ./malpasset -F geoflood.ini --user:cuda=0
 ```
-These commands will run the `malpasset` example with the settings specified in the `geoflood.ini` file.
+These commands initiate the `malpasset` example utilizing the settings specified in the `geoflood.ini` file.
 
-__Note:__ GPU-accelerated scenarios are located in the `$FCLAW/GeoFlood/examples/cpu_cuda` directory and can be executed using a similar setup.
-
+__Note:__ GPU-accelerated cases can be found in the `$FCLAW/GeoFlood/examples/cpu_cuda` directory and can be operated in a similar manner.
 # Visualization
 The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
 ```
