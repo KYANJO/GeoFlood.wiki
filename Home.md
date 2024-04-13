@@ -100,17 +100,19 @@ $ mpirun -n 4 ./malpasset -F geoflood.ini --user:cuda=0
 These commands initiate the `malpasset` example utilizing the settings specified in the `geoflood.ini` file.
 
 __Note:__ GPU-accelerated cases can be found in the `$FCLAW/GeoFlood/examples/cpu_cuda` directory and can be operated in a similar manner.
+
 # Visualization
-The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed directly or in a web browser or on google earth (if the computational domain was lat-long), use the command 
-```
-$ python make_plots_kml.py     
-```
-This command will produce lots of figures and save them in `_plots` directory, which you can open directly to see the simulation.
 
-## Google earth display of problems with non lat-long or unknown coordinate system 
+You can visualize the results using Python scripts located in the scripts directory. To generate visualization files that can be viewed on a web browser or on Google Earth (if the computational domain uses latitude-longitude coordinates), execute the following command:
+```
+$ python make_plots_kml.py
+```
+This script will generate numerous figures and save them in the `_plots` directory, where you can view the results of the simulation directly.
 
-For the display of non lat-long coordinate system of simulation domains, a post processing script `plot_gcp.py` based on ground control points geo referenced from QGIS has been designed, use the command below to postprocess
+## Google Earth Display for Non-Lat-Long Coordinate Systems
+
+For simulations in non-lat-long coordinate systems, a specialized post-processing script called `plot_gcp.py` has been developed. This script uses ground control points geo-referenced from QGIS for visualization. To run this script, use the command:
 ```
 $ python plot_gcp.py
 ```
-There is also provision of using Matlab for visualization; this gives you more power to set and choose colormaps based on your simulation problem.
+Additionally, Matlab can be used for visualization, offering more flexibility to adjust and select colormaps tailored to your specific simulation requirements.
