@@ -101,10 +101,14 @@ These commands initiate the `malpasset` example utilizing the settings specified
 
 __Note:__ GPU-accelerated cases can be found in the `$FCLAW/GeoFlood/examples/cpu_cuda` directory and can be operated in a similar manner.
 # Visualization
-The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
+The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed directly or in a web browser or on google earth (if the computational domain was lat-long), use the command 
 ```
 $ python make_plots_kml.py     
 ```
+This command will produce lots of figures and save them in `_plots` directory, which you can open directly to see the simulation.
+
+## Google earth display of problems with non lat-long or unknown coordinate system 
+
 For the display of non lat-long coordinate system of simulation domains, a post processing script `plot_gcp.py` based on ground control points geo referenced from QGIS has been designed, use the command below to postprocess
 ```
 $ python plot_gcp.py
