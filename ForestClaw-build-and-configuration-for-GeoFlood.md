@@ -1,22 +1,23 @@
 # Building and Installing ForestClaw for GeoFlood
-Ensure you have installed all necessary dependencies for the code. If you haven't, please follow the steps outlined in [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries) to install them.
+Before proceeding, ensure all necessary dependencies are installed. If not, follow the outlined steps in [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries).
 
-Example : Create the FCLAW environment variable in bash that points to a super-directory where you will clone the ForestClaw and other repositories :
+Example: Set up the `FCLAW` environment variable in bash, pointing to a super-directory where you will clone ForestClaw and other repositories:
 ```
 $ cd
 $ mkdir geoflood-project
 $ cd geoflood-project
 $ export FCLAW=$(pwd)
 ```
+Now, proceed with the following steps to install ForestClaw for GeoFlood.
 
-1. Clone ForestClaw source code
+1. Clone the ForestClaw source code:
 ```
 $ cd $FCLAW 
 $ git clone https://github.com/KYANJO/forestclaw.git
 ```
 2. Configure the build:
 
-   i). Paste the following script into a new file named `$FCLAW/config-forestclaw.sh`:
+   i). Create a new file named `$FCLAW/config-forestclaw.sh` and insert the following script:
    ```
    #!/usr/bin/env bash
 
@@ -35,11 +36,11 @@ $ git clone https://github.com/KYANJO/forestclaw.git
 
    ```
 
-   ii). Make this script executable:
+   ii). Make the script executable:
    ```
    $ chmod u+x config-forestclaw.sh
    ```
-   iii). Create the build directory and configure ForestClaw:
+   iii). Create the build directory and start configuring ForestClaw:
    ```
    $ mkdir forestclaw-build 
    $ cd forestclaw-build
@@ -48,7 +49,7 @@ $ git clone https://github.com/KYANJO/forestclaw.git
 
 3. Build and install ForestClaw:
 ```
-$ make -j4 V=0 # Compiles using four processors, no verbose output
+$ make -j4 V=0 # Compiles using four processors without verbose output
 $ make install
 ```
-Once ForestClaw is built, use the `forestclaw-build` directory during the `geoflood-build` process. Proceed with the GeoFlood installation by following the steps on [GeoFlood-installation](https://github.com/KYANJO/GeoFlood/wiki).
+After ForestClaw is successfully built, utilize the `forestclaw-build` directory for the subsequent `geoflood-build` process. Continue with the installation of GeoFlood by following the instructions on [GeoFlood-installation](https://github.com/KYANJO/GeoFlood/wiki).
