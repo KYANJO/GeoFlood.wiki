@@ -82,27 +82,42 @@ Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/ex
 $ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
 ```
 
-We'll demonstrate using the `malpasset` example found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Begin by executing the Python script `setrun.py` to create input files and the configuration file `geoflood.ini` for the GeoFlood processes:
+We'll demonstrate using the `malpasset` example found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Begin by running:
 ```
 $ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
+```
+Then continue with the following steps to get the dataset into the `$FCLAW/GeoFlood/examples/cpuflood/malpasset`
+-  downloading the datasets ([submission_datasets.zip](https://zenodo.org/records/10897305/files/submission_datasets.zip?download=1))
+- unzip the `submission_datasets.zip` file
+- For the `malpasset` problem the dataset is contained in 'submission_datasets/Malpasset/scatch`
+- copy these data sets to the `malpasset` problem directory
+
+Execute the Python script `setrun.py` to create input files and the configuration file `geoflood.ini` for the GeoFlood processes:
+
+```
 $ python setrun.py
 ```
+
 To run the GeoFlood `malpasset` example in a serial manner, use the command below:
 ```
 $ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
 ```
+
 __Alternatively:__ if you have created a symbolic link for the malpasset executable, use this command instead:
 ```
 $ ./malpasset -F geoflood.ini --user:cuda=0
 ```
+
 For parallel execution of the `malpasset` example with `4 cores`, use the following command:
 ```
 $ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
 ```
+
 __Alternatively:__ if the executable is symbolically linked, this command can be used:
 ```
 $ mpirun -n 4 ./malpasset -F geoflood.ini --user:cuda=0
 ```
+
 These commands initiate the `malpasset` example utilizing the settings specified in the `geoflood.ini` file.
 
 __Note:__ GPU-accelerated cases can be found in the `$FCLAW/GeoFlood/examples/cpu_cuda` directory and can be operated in a similar manner.
