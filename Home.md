@@ -42,11 +42,11 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
     # --with-sc=$PATH_TO_P4EST/p4est-build/local
    ```
    __Note:__ The configuration above is for the GeoFlood CPU version only. For hybrid CPU/GPU version, please 
-   add the following options for the GPU code
+   add the following options for the configuration file
    ```
-    - -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
-    - -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
-    - -Dcpu_cuda=OFF \
+     -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
+     -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
+     -Dcpu_cuda=ON \
    ```
 
    ii). Make this file executable.
