@@ -1,7 +1,7 @@
 # Building and Installing ForestClaw for GeoFlood
 Before proceeding, ensure all necessary dependencies are installed. If not, follow the outlined steps in [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries).
 
-Example: Set up the `FCLAW` environment variable in bash, pointing to a super-directory where you will clone ForestClaw and other repositories:
+Set up the `FCLAW` environment variable in bash, pointing to a super-directory where you will clone ForestClaw and other repositories:
 ```
 $ cd
 $ mkdir geoflood-project
