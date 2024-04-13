@@ -22,11 +22,11 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
 ```
 2. Configure the build:
 
-   i). Copy the script provided below into a new file named `$FCLAW/config-geoflood.sh`. Ensure `FCLAW_PATH` is the correct path to your `forestclaw_build` directory:
+   i). Transfer the provided script into a new file named `$FCLAW/config-geoflood.sh`. Make sure to verify that `FCLAW_PATH` correctly points to your `forestclaw_build` directory:
    ```
    #!/usr/bin/env bash
 
-   FCLAW_PATH=../forestclaw-build/local"
+   FCLAW_PATH="../forestclaw-build/local"
 
    cmake configure \
     -DP4EST_ROOT=${FCLAW_PATH} \
@@ -43,11 +43,11 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
     -Dcpuflood=ON \
     ../GeoFlood
 
-    # If building p4est and ForestClaw separately, use the following additional commands:
+    # If building p4est and ForestClaw separately, incorporate these additional commands:
     # --with-p4est=$PATH_TO_P4EST/p4est-build/local
     # --with-sc=$PATH_TO_P4EST/p4est-build/local
    ```
-   __Note:__ The above configuration sets up GeoFlood for CPU only. For enabling the hybrid CPU/GPU version, include these options in your configuration file:
+   __Note:__ This configuration prepares GeoFlood for CPU-only usage. To enable the hybrid CPU/GPU version, append these options to your configuration file just before `../GeoFlood`:
    ```
    -DCMAKE_CUDA_FLAGS="-Xptxas -O2" \
    -DCMAKE_CUDA_SEPARABLE_COMPILATION=ON \
