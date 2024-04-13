@@ -66,34 +66,32 @@ $ make install
 ```
 The executables will be placed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
 
-# Code execution and runs
-Once you have built GeoFlood, you need to be sure you can locate the executables from with the examples directories. To find the executables, you can set the following environmental variable for a specific example.
-
+# Code Execution and Runs
+After building GeoFlood, ensure you can access the executables within the example directories. To facilitate this, set a global environment variable for all versions of the software:
 ```
 $ export GFLOOD_BIN=$FCLAW/geoflood-build/example
 ```
-Or you can just simply symbolically link the executable from the `$FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory. While in the  `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory run 
+Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory. Execute this while located in the `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory:
 ```
 $ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
 ```
 
-For the following, we will use the example `malpasset`, which can be found in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Before running this example, we must first run the python script  `setrun.py` that creates input files and a configuration file `geoflood.ini` for GeoFlood routines. To do this, run
-
+We will use the `malpasset` example, located in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Start by running the Python script `setrun.py` to generate input files and the configuration file `geoflood.ini` for the GeoFlood routines:
 ```
 $ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
 $ python setrun.py
 ```
-Then to run the GeoFlood `malpasset` example in serial, run 
+To execute the GeoFlood `malpasset` example serially, use the following command:
 ```
-$ `$GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini` or $ `./malpasset -F geoflood.ini` if you symbolical linked
+$ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini or $ ./malpasset -F geoflood.ini if you symbolically linked the malpasset executable
 ```
-To run the `malpasset` example in parallel, do the following
+For parallel execution of the `malpasset` example, proceed as follows:
 ```
-$ mpirun -n 4 $GFLOOD_BIN/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset -F geoflood.ini if you symbolical linked
+$ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini or $mpirun -n 4 ./malpasset -F geoflood.ini if you symbolically linked the malpasset executable
 ```
-These commands will run the `malpasset` example, using configured options in the `geoflood.ini` file. 
+These commands will run the `malpasset` example with the settings specified in the `geoflood.ini` file.
 
-__Note:__ The `GPU` accelerated problems are found in the `$FCLAW/GeoFlood/examples/cpu_cuda` and can be ran using the same approach.
+__Note:__ GPU-accelerated scenarios are located in the `$FCLAW/GeoFlood/examples/cpu_cuda` directory and can be executed using a similar setup.
 
 # Visualization
 The solution can be visualized using the python packages saved in the scripts directory. To create the visualization files that can be viewed in a web browser and on google earth (if the computational domain was lat-long), use the command 
