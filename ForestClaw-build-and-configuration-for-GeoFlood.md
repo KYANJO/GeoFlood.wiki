@@ -16,13 +16,13 @@ $ cd $FCLAW
 $ git clone https://github.com/KYANJO/forestclaw.git
 $ cd forestclaw
 ```
-2. Update p4est modules
+2. Clone and initialize p4est and sc submodules
 ```
 $ git submodule init
 $ git submodule update
 ```
 
-3. Boot strap
+3. Run bootstrap to create configuration files
 ```
 $ ./bootstrap
 $ cd ../
