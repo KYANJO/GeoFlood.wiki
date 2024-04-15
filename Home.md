@@ -137,6 +137,6 @@ This script will generate numerous figures and save them in the `_plots` directo
 
 For simulations in non-lat-long coordinate systems, a specialized post-processing script called `plot_gcp.py` has been developed. This script uses ground control points geo-referenced from QGIS for visualization. To run this script, use the command:
 ```
-$ python plot_gcp.py
+$ python plot_gcp_gdal.py
 ```
 Additionally, Matlab can be used for visualization, offering more flexibility to adjust and select colormaps tailored to your specific simulation requirements.
