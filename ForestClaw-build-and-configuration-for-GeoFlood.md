@@ -13,7 +13,7 @@ Now, proceed with the following steps to install ForestClaw for GeoFlood.
 1. Clone the ForestClaw source code:
 ```
 $ cd $FCLAW 
-$ git clone https://github.com/ForestClaw/forestclaw.gitt
+$ git clone https://github.com/ForestClaw/forestclaw.git
 $ cd forestclaw
 ```
 2. Clone and initialize p4est and sc submodules:
