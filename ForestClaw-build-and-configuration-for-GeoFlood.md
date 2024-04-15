@@ -57,7 +57,7 @@ $ cd ../
    ```
    $ mkdir forestclaw-build 
    $ cd forestclaw-build
-   $ ../configure-forestclaw.sh
+   $ ../config-forestclaw.sh
    ```
 
 5. Build and install ForestClaw:
