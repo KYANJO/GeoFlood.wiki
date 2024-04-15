@@ -65,7 +65,7 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
    ```
    $ mkdir geoflood-build 
    $ cd geoflood-build
-   $ ../configure-geoflood.sh
+   $ ../config-geoflood.sh
    ```
 
 3. Build and install GeoFlood:
