@@ -70,7 +70,7 @@ $ git clone https://github.com/KYANJO/GeoFlood.git
 
 3. Build and install GeoFlood:
 ```
-$ make -j4 V=0 # Compiles using four processors without verbose output
+$ make 
 $ make install
 ```
 The executables will be placed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
