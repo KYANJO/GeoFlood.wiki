@@ -14,8 +14,21 @@ Now, proceed with the following steps to install ForestClaw for GeoFlood.
 ```
 $ cd $FCLAW 
 $ git clone https://github.com/KYANJO/forestclaw.git
+$ cd forestclaw
 ```
-2. Configure the build:
+2. Update p4est modules
+```
+$ git submodule init
+$ git submodule update
+```
+
+3. Boot strap
+```
+$ ./bootstrap
+$ cd ../
+```
+
+4. Configure the build:
 
    i). Create a new file named `$FCLAW/config-forestclaw.sh` and insert the following script:
    ```
@@ -47,7 +60,7 @@ $ git clone https://github.com/KYANJO/forestclaw.git
    $ ../configure-forestclaw.sh
    ```
 
-3. Build and install ForestClaw:
+5. Build and install ForestClaw:
 ```
 $ make -j4 V=0 # Compiles using four processors without verbose output
 $ make install
