@@ -80,7 +80,7 @@ After building GeoFlood, ensure you can access the executables within the exampl
 ```
 $ export GFLOOD_BIN=$FCLAW/geoflood-build/example
 ```
-Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory. Execute this while located in the `$FCLAW/GeoFlood/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE` directory:
+Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory. Execute this while located in the `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory:
 ```
 $ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
 ```
