@@ -113,7 +113,7 @@ $ ./malpasset -F geoflood.ini
 
 For parallel execution of the `malpasset` example with `4 cores`, use the following command:
 ```
-$ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
+$ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini 
 ```
 
 __Alternatively:__ if the executable is symbolically linked, this command can be used:
