@@ -82,7 +82,7 @@ $ export GFLOOD_BIN=$FCLAW/geoflood-build/example
 ```
 Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory to `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory. Execute this while located in the `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory:
 ```
-$ ln -sf $FCLAW/geoflood-build/example/TO_CPU_CUDA/TO_SPECIFIC_EXAMPLE
+$ ln -sf $FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE
 ```
 
 For our demonstration, we'll be using the `malpasset` example located in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Start by navigating to the correct folder:
