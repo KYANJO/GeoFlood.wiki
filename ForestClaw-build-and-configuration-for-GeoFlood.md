@@ -2,7 +2,7 @@
 Before proceeding, ensure all necessary dependencies are installed. If not, follow the outlined steps in [installing-preliminaries](https://github.com/ForestClaw/forestclaw/wiki/Install-preliminaries).
 
 Set up the `FCLAW` environment variable in bash, pointing to a super-directory where you will clone ForestClaw and other repositories:
-```
+```sh
 $ cd
 $ mkdir geoflood-project
 $ cd geoflood-project
@@ -11,20 +11,20 @@ $ export FCLAW=$(pwd)
 Now, proceed with the following steps to install ForestClaw for GeoFlood.
 
 1. Clone the ForestClaw source code:
-```
+```sh
 $ cd $FCLAW 
 $ git clone https://github.com/KYANJO/forestclaw.git
 $ cd forestclaw
 $ git checkout cpu_cuda
 ```
 2. Clone and initialize p4est and sc submodules:
-```
+```sh
 $ git submodule init
 $ git submodule update
 ```
 
 3. Run bootstrap to create configuration files:
-```
+```sh
 $ ./bootstrap
 $ cd ../
 ```
@@ -32,7 +32,7 @@ $ cd ../
 4. Configure the build:
 
    i). Create a new file named `$FCLAW/config-forestclaw.sh` and insert the following script:
-   ```
+   ```sh
    #!/usr/bin/env bash
 
    FCLAW_SRC=../forestclaw
@@ -51,18 +51,18 @@ $ cd ../
    ```
 
    ii). Make the script executable:
-   ```
+   ```sh
    $ chmod u+x config-forestclaw.sh
    ```
    iii). Create the build directory and start configuring ForestClaw:
-   ```
+   ```sh
    $ mkdir forestclaw-build 
    $ cd forestclaw-build
    $ ../config-forestclaw.sh
    ```
 
 5. Build and install ForestClaw:
-```
+```sh
 $ make
 $ make install
 ```
