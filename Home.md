@@ -115,6 +115,7 @@ $ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini
 ```
 
 __Alternatively:__ if the executable is symbolically linked, this command can be used:
+
 ```sh
 $ mpirun -n 4 ./malpasset -F geoflood.ini 
 ```
