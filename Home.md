@@ -16,14 +16,14 @@ Before proceeding with the instructions below, ensure you have installed all nec
 Once all dependencies are in place, and assuming you've correctly followed the ForestClaw building and installation guidelines, ensure that the `FCLAW` environment variable points to a super-directory containing your ForestClaw source code and build directories. The following steps will guide you through building and running GeoFlood.
 
 1. Clone the GeoFlood source code 
-```sh
-$ cd $FCLAW 
-$ git clone https://github.com/KYANJO/GeoFlood.git
+```bash
+cd $FCLAW 
+git clone https://github.com/KYANJO/GeoFlood.git
 ```
 2. Configure the build:
 
    i). Transfer the provided script into a new file named `$FCLAW/config-geoflood.sh`. Make sure to verify that `FCLAW_PATH` correctly points to your `forestclaw_build` directory:
-   ```sh
+   ```bash
    #!/usr/bin/env bash
 
    FCLAW_PATH="../forestclaw-build/local"
@@ -67,25 +67,25 @@ __Note:__ This configuration is designed for CPU-only operation of GeoFlood. To 
    ```
 
 3. Build and install GeoFlood:
-```sh
-$ make 
-$ make install
+```bash
+make 
+make install
 ```
 The executables will be placed in the `$FCLAW/geoflood-build/examples/TO_THE_EXAMPLE` directory.
 
 # Code Execution and Runs
 After building GeoFlood, ensure you can access the executables within the example directories. To facilitate this, set a global environment variable for all versions of the software:
-```sh
-$ export GFLOOD_BIN=$FCLAW/geoflood-build/example
+```bash
+export GFLOOD_BIN=$FCLAW/geoflood-build/example
 ```
 Alternatively, you can create a symbolic link from the `$FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE/SPECIFIC_EXAMPLE_EXECUTABLE` directory to `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory. Execute this while located in the `$FCLAW/GeoFlood/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE` directory:
 ```sh
-$ ln -sf $FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE/SPECIFIC_EXAMPLE_EXECUTABLE
+ln -sf $FCLAW/geoflood-build/example/TO_CPUFLOOD/TO_SPECIFIC_EXAMPLE/SPECIFIC_EXAMPLE_EXECUTABLE
 ```
 
 For our demonstration, we'll be using the `malpasset` example located in the [examples/cpuflood](https://github.com/KYANJO/GEOFLOOD/tree/master/examples/cpuflood) directory. Start by navigating to the correct folder:
-```sh
-$ cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
+```bash
+cd $FCLAW/GeoFlood/examples/cpuflood/malpasset
 ```
 Follow these steps to prepare the dataset for the `malpasset` example within the `$FCLAW/GeoFlood/examples/cpuflood/malpasset` directory:
 - Download the `submission_datasets.zip` file by clicking [here](https://zenodo.org/records/10897305/files/submission_datasets.zip?download=1).
@@ -95,29 +95,29 @@ Follow these steps to prepare the dataset for the `malpasset` example within the
 
 After setting up the dataset, run the Python script `setrun.py` to create the necessary input files and the `geoflood.ini` configuration file for the GeoFlood processes:
 
-```sh
-$ python setrun.py
+```bash
+python setrun.py
 ```
 
 To run the GeoFlood `malpasset` example in a serial manner, use the command below:
-```sh
-$ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
+```bash
+ $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini --user:cuda=0
 ```
 
 __Alternatively:__ if you have created a symbolic link for the malpasset executable, use this command instead:
-```sh
-$ ./malpasset -F geoflood.ini
+```bash
+./malpasset -F geoflood.ini
 ```
 
 For parallel execution of the `malpasset` example with `4 cores`, use the following command:
-```sh
-$ mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini 
+```bash
+mpirun -n 4 $GFLOOD_BIN/cpuflood/malpasset/malpasset -F geoflood.ini 
 ```
 
 __Alternatively:__ if the executable is symbolically linked, this command can be used:
 
-```sh
-$ mpirun -n 4 ./malpasset -F geoflood.ini 
+```bash
+mpirun -n 4 ./malpasset -F geoflood.ini 
 ```
 
 These commands initiate the `malpasset` example utilizing the settings specified in the `geoflood.ini` file.
@@ -127,15 +127,15 @@ __Note:__ GPU-accelerated cases can be found in the `$FCLAW/GeoFlood/examples/cp
 # Visualization
 
 You can visualize the results using Python scripts located in the scripts directory. To generate visualization files that can be viewed on a web browser or on Google Earth (if the computational domain uses latitude-longitude coordinates), execute the following command:
-```sh
-$ python make_plots_kml.py
+```bash
+python make_plots_kml.py
 ```
 This script will generate numerous figures and save them in the `_plots` directory, where you can view the results of the simulation directly.
 
 ## Google Earth Display for Non-Lat-Long Coordinate Systems
 
 For simulations in non-lat-long coordinate systems, a specialized post-processing script called `plot_gcp.py` has been developed. This script uses ground control points geo-referenced from QGIS for visualization. To run this script, use the command:
-```sh
-$ python plot_gcp_gdal.py
+```bash
+python plot_gcp_gdal.py
 ```
 Additionally, Matlab can be used for visualization, offering more flexibility to adjust and select colormaps tailored to your specific simulation requirements.
