@@ -56,14 +56,14 @@ __Note:__ This configuration is designed for CPU-only operation of GeoFlood. To 
 
 
    ii). Make this file executable:
-   ```sh
-   $ chmod u+x config-geoflood.sh
+   ```bash
+   chmod u+x config-geoflood.sh
    ```
    iii). Create the build directory and configure GeoFlood:
-   ```
-   $ mkdir geoflood-build 
-   $ cd geoflood-build
-   $ ../config-geoflood.sh
+   ```bash
+   mkdir geoflood-build 
+   cd geoflood-build
+   ../config-geoflood.sh
    ```
 
 3. Build and install GeoFlood:
