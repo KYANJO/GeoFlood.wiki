@@ -6,7 +6,7 @@ Set up the `FCLAW` environment variable in bash, pointing to a super-directory w
 $ cd
 $ mkdir geoflood-project
 $ cd geoflood-project
-$ export FCLAW=$(pwd)
+$ export FCLAW=~/geoflood-project
 ```
 Now, proceed with the following steps to install ForestClaw for GeoFlood.
 
