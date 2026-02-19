@@ -32,23 +32,26 @@ $ cd ../
 4. Configure the build:
 
    i). Create a new file named `$FCLAW/config-forestclaw.sh` and insert the following script:
-   ```sh
-   #!/usr/bin/env bash
+```bash
+#!/usr/bin/env bash
 
-   FCLAW_SRC=../forestclaw
+# Resolve script directory
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-   cmake configure \
-    -DCMAKE_Fortran_COMPILER=gfortran \
-    -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
-    -DCMAKE_C_COMPILER=gcc \
-    -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
-    -DCMAKE_CXX_COMPILER=g++ \
-    -DCMAKE_CXX_FLAGS="-O2 -g -Wall -std=c++17" \
-    -Dmpi=on \
-    -Dclawpack=on \
-    ${FCLAW_SRC}
+# Default ForestClaw path relative to this script
+FCLAW_SR="${SCRIPT_DIR}/forestclaw"
 
-   ```
+cmake configure \
+ -DCMAKE_Fortran_COMPILER=gfortran \
+ -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
+ -DCMAKE_C_COMPILER=mpicc \
+ -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
+ -DCMAKE_CXX_COMPILER=mpicxx \
+ -DCMAKE_CXX_FLAGS="-O2 -g -Wall -std=c++17" \
+ -Dmpi=on \
+ -Dclawpack=on \
+ ${FCLAW_SRC}
+```
 
    ii). Make the script executable:
    ```sh
