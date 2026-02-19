@@ -25,27 +25,44 @@ git clone https://github.com/KYANJO/GeoFlood.git
    i). Transfer the provided script into a new file named `$FCLAW/config-geoflood.sh`. Make sure to verify that `FCLAW_PATH` correctly points to your `forestclaw_build` directory:
    ```bash
    #!/usr/bin/env bash
+set -e
 
-   FCLAW_PATH="../forestclaw-build/local"
+# Resolve script directory
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-   cmake configure \
-    -DP4EST_ROOT=${FCLAW_PATH} \
-    -DSC_ROOT=${FCLAW_PATH} \
-    -DFORESTCLAW_ROOT=${FCLAW_PATH} \
-    -DCMAKE_C_COMPILER=mpicc \
-    -DCMAKE_CXX_COMPILER=mpicxx \
-    -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
-    -DCMAKE_CXX_FLAGS="-O2 -g -Wall -std=c++17" \
-    -DCMAKE_Fortran_COMPILER=gfortran \
-    -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
-    -DCMAKE_PREFIX_PATH=${FCLAW_PATH} \
-    -DCMAKE_INSTALL_PREFIX=${FCLAW_PATH} \
-    -Dcpuflood=ON \
-    ../GeoFlood
+# Default ForestClaw path relative to this script
+FCLAW_PATH_DEFAULT="${SCRIPT_DIR}/forestclaw-build/local"
 
-    # If building p4est and ForestClaw separately, incorporate these additional commands:
-    # --with-p4est=$PATH_TO_P4EST/p4est-build/local
-    # --with-sc=$PATH_TO_P4EST/p4est-build/local
+# Allow override via environment variable
+FCLAW_PATH="${FCLAW_PATH:-$FCLAW_PATH_DEFAULT}"
+
+# Convert to absolute path (portable)
+FCLAW_PATH="$(cd "$FCLAW_PATH" && pwd)"
+
+# Sanity check
+if [[ ! -d "$FCLAW_PATH" ]]; then
+  echo "Error: ForestClaw path not found: $FCLAW_PATH"
+  exit 1
+fi
+
+echo "Using ForestClaw install at:"
+echo "  $FCLAW_PATH"
+echo ""
+
+cmake configure \
+  -DP4EST_ROOT="$FCLAW_PATH" \
+  -DSC_ROOT="$FCLAW_PATH" \
+  -DFORESTCLAW_ROOT="$FCLAW_PATH" \
+  -DCMAKE_C_COMPILER=mpicc \
+  -DCMAKE_CXX_COMPILER=mpicxx \
+  -DCMAKE_C_FLAGS="-O2 -g -Wall -std=c99 -lz" \
+  -DCMAKE_CXX_FLAGS="-O2 -g -Wall -std=c++17" \
+  -DCMAKE_Fortran_COMPILER=gfortran \
+  -DCMAKE_Fortran_FLAGS="-O2 -g -Wall -Wno-unused-dummy-argument -cpp" \
+  -DCMAKE_PREFIX_PATH="$FCLAW_PATH" \
+  -DCMAKE_INSTALL_PREFIX="$FCLAW_PATH" \
+  -Dcpuflood=ON \
+  ../GeoFlood
    ```
 __Note:__ This configuration is designed for CPU-only operation of GeoFlood. To enable the hybrid CPU/GPU version, add the following options to your configuration file just before the line ../GeoFlood:
 ```sh
